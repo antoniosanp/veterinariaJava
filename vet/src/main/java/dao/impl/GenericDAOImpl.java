@@ -29,8 +29,27 @@ public abstract class GenericDAOImpl<T, ID> implements dao.GenericDAO<T, ID> {
     protected abstract void        setUpdateParams(PreparedStatement ps, T entity) throws SQLException;
     protected abstract void        setDeleteParam(PreparedStatement ps, ID id)     throws SQLException;
     protected abstract void        setFindByIdParam(PreparedStatement ps, ID id)   throws SQLException;
+    protected abstract void        setGeneratedKey(T entity, ResultSet keys)        throws SQLException;
 
     // ── Operaciones CRUD genéricas ──
+
+    @Override
+    public T save(T entity) {
+        try (Connection conn = cm.getConnection();
+             PreparedStatement ps = conn.prepareStatement(
+                     getInsertSQL(), Statement.RETURN_GENERATED_KEYS)) {
+
+            setInsertParams(ps, entity);
+            ps.executeUpdate();
+
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                if (keys.next()) setGeneratedKey(entity, keys);
+            }
+            return entity;
+        } catch (SQLException e) {
+            throw new RuntimeException("Error en save", e);
+        }
+    }
 
     @Override
     public Optional<T> findById(ID id) {

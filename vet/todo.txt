@@ -1,0 +1,117 @@
+Desarrollo de Solució n Empresarial: Java SE 17+ y Arquitectura MVC
+Caso de uso: Clínica Veterinaria “Huellas Sanas”
+La clínica veterinaria “Huellas Sanas” ha administrado su informació n de pacientes
+(mascotas), clientes (dueñ os), y citas médicas a través de hojas de cá lculo aisladas y
+agendas de papel. Recientemente, esto ha desatado una serie de problemas críticos en su
+operació n diaria:
+•
+•
+•
+Pérdida del historial médico: No hay forma rá pida de saber qué diagnó sticos o
+tratamientos ha recibido una mascota anteriormente o determinar vacunas
+pendientes.
+Conflictos de Agenda: Frecuentemente se agendan dos citas para el mismo
+veterinario a la misma hora, causando demoras, estrés en el equipo y grandes
+molestias en los clientes.
+Informació n Desconectada y Pérdida de Datos: Los datos del dueñ o y su mascota
+está n en plataformas distintas. Muchas veces un nú mero de contacto se actualiza en
+un frente pero no en otro, dificultando ubicar al dueñ o tras un procedimiento.
+La direcció n de la clínica te ha contratado para analizar estos problemas y diseñ ar una
+solució n tecnoló gica. Tu misió n es desarrollar un sistema interno robusto que solucione
+estas fallas operativas y que cuente con las mejores prá cticas de la industria de software.
+Objetivo
+1.
+2.
+3.
+4.
+Analizar el problema funcional: Pensar en có mo la tecnología solucionará cada uno
+de los problemas del negocio.
+Desarrollar la aplicació n en Java (versió n 17 o superior) usando Maven como gestor
+de dependencias.
+Implementar el patró n arquitectó nico MVC (Modelo-Vista-Controlador)
+garantizando desacoplamiento total: la vista jamá s debe acceder de forma directa a
+la base de datos, y los modelos no deben tener instrucciones de interfaz.
+Persistir los datos en una Base de Datos Relacional conectá ndose de forma nativa
+vía JDBC y organizando las consultas mediante el Patró n DAO (Data Access Object).
+Especificaciones de la Solución
+El sistema a construir debe incorporar los siguientes requerimientos técnicos y
+funcionales:
+1) Dominio y POO: Modelado del Negocio
+•
+Debes hacer uso impecable de los pilares de la Programació n Orientada a Objetos:
+–
+Herencia y Polimorfismo: Por ejemplo, en la distribució n de personas
+(Usuario, Cliente, Veterinario).
+–
+Encapsulamiento: Ocultar los estados internos de las clases; todo acceso a
+atributos debe ser controlado.–
+Abstracció n: Definició n clara y simple de reglas aplicadas a modelos.
+2) Seguridad y Autenticación
+•
+Implementar un Mó dulo de Login Bá sico para que solo el personal autorizado pueda
+interactuar con el sistema (e.g. validando roles).
+•
+Encriptació n de contraseñ as: Todas las contraseñ as deben estar cifradas
+obligatoriamente en la base de datos (puedes usar SHA-256 nativamente con
+MessageDigest o integrar BCrypt mediante Maven). No se aceptará lectura ni
+almacenamiento de contraseñ as en texto plano.
+3) Gestión de Citas e Historial (Toma de decisiones lógicas)
+•
+Validaciones Críticas: El sistema no debe permitir agendar consultas que generen
+conflicto de horarios para el veterinario asignado.
+•
+Transaccionalidad (Flujo Crítico): Desarrollar un flujo de “Registro Integral”, donde
+el ingreso de una nueva Mascota y el agendamiento de su primera Cita ocurran en
+un solo paso. Esta operació n debe estar blindada por una Transacció n JDBC
+(setAutoCommit(false), commit(), rollback()), garantizando que si el
+agendamiento falla de forma controlada o excepcional, el sistema revertirá la
+inserció n de la mascota para no dejar datos huérfanos.
+•
+Debe existir una tabla o modelo para registrar el historial (diagnó sticos) unificado
+por paciente.
+4) Vistas e Interfaces (Desacoplamiento)
+•
+La aplicació n debe implementar como mínimo dos (2) tipos de vistas diferentes: una
+Vista de Consola robusta y una Aplicació n de Escritorio (usando Swing o JavaFX).
+•
+La ló gica detrá s de las vistas debe basarse en Controladores agnó sticos que
+despachen las peticiones. Esto significa que ya sea desde consola o ventana grá fica,
+debe utilizarse exactamente el mismo nú cleo de negocio, evidenciando el
+desacoplamiento total capa por capa.
+5) Base de Datos y Patrón DAO
+•
+Configurar la comunicació n mediante JDBC.
+•
+Estructurar de forma estricta las interfaces y las implementaciones DAO.
+•
+Controlar el manejo explícito de Transacciones desde la capa ló gica (Servicios)
+cuando las operaciones envuelvan la inserció n en má s de una tabla de base de datos.
+•
+Asegurar que todas las conexiones (Connection, PreparedStatement,
+ResultSet) sean liberadas empleando try-with-resources.
+6) Aseguramiento de Calidad (Pruebas Unitarias)
+•
+Desarrollar Pruebas Unitarias haciendo uso de herramientas como JUnit y
+opcionalmente Mockito.
+•
+Asegurar que las reglas de negocio, como la imposibilidad de superponer citas
+médicas, estén testeadas automatizadamente (@Test).
+•
+Los controladores o servicios vitales deben fallar explícitamente en la prueba si la
+regla no se cumple.Entregables Clave
+Al finalizar, debes generar la siguiente evidencia:
+1.
+2.
+3.
+Có digo Fuente: Enlace vá lido al repositorio GitHub (pú blico) en donde se encuentre
+el proyecto completo de Maven (pom.xml).
+Documentació n (README.md):
+–
+Explicació n de có mo la solució n de software resuelve los problemas
+operativos expuestos en el caso de la clínica veterinaria.
+–
+Instrucciones técnicas (scripts de Base de Datos y pasos para ejecutar).
+–
+Una breve justificació n o diagrama indicando de qué forma aseguraste el
+patró n MVC.
+Evidencia de Pruebas: El resultado de la ejecució n exi
